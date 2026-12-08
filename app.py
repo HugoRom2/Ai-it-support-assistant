@@ -2,13 +2,15 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
+from google.genai import types
+from prompts import SYSTEM_PROMPT
 
 load_dotenv(".env")
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL = os.getenv("GEMINI_MODEL")
 
-print("Configuration loaded", flush = True)
+
 def main():
     print("AI-Powered IT Support Assistant")
 
@@ -23,7 +25,10 @@ def main():
         with genai.Client(api_key=API_KEY) as client:
             response = client.models.generate_content(
                 model = MODEL,
-                contents= question
+                contents= question,
+                config= types.GenerateContentConfig(
+                    system_instruction = SYSTEM_PROMPT
+                )
             )
 
             print("\nAssistant response:\n")
